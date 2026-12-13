@@ -86,13 +86,25 @@ public class Account extends Login {// extends = make relation -> inheritance
 		
 		System.out.println("Line Count = " + monthlyStatment.size());
 		
+		int totalBalance = 0;
+		
 		for(int i = 0; i< monthlyStatment.size(); i++) {
 			
 			String line = monthlyStatment.get(i).getText();//each line of monthly statement
+			String Value =line.split("=")[1]; // Balance Value only 
+			
+			totalBalance = totalBalance + Integer.parseInt(Value.replaceAll("\\W", ""));
 			
 			System.out.println(line);
 		}
-	
+		
+		System.out.println("Total Balance from April 2023 - June 2023 = " + totalBalance);
+		
+		//validation: Expected balance = 4500
+		SoftAssert validation = new SoftAssert();
+		validation.assertEquals(totalBalance, 4500);
+		validation.assertAll();
+		
 	driver.quit();
 	}
 		
