@@ -1,0 +1,100 @@
+package com.application.modules;
+
+import java.util.List;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.testng.asserts.SoftAssert;
+
+import com.selenium.pageobjectmodel.SeleniumPageObjectModel;
+
+public class Account extends Login {// extends = make relation -> inheritance
+	WebDriver driver;
+	SeleniumPageObjectModel pom;
+	int a =10;
+	public void getAccount() {
+		Login ac11 = new Account();// 2nd child= good (child & Parent go to mall = who pay)
+		driver = ac11.getLogin();
+		pom= new SeleniumPageObjectModel(driver);
+		// account code
+		pom.getAccountBtn().click();
+	}// end
+
+	public void accountTable() {
+		// Locate all table rows = table/tbody/tr/td
+        List<WebElement> rows = driver.findElements(
+                By.xpath("//table/tbody/tr"));
+
+        // Loop through rows, skip header
+        for (int i = 1; i < rows.size(); i++) {//each row
+
+            List<WebElement> columns = driver
+                    .findElements(By.xpath("//table/tbody/tr/td"));
+            //find column based on row
+           // each row =rows.get(i);
+            //column =rows.get(i).finfElements(By.xpath(.//td))
+            if (columns.size() >= 3) {
+
+                String accountNumber = columns.get(0).getText().trim();
+                String accountType = columns.get(1).getText().trim();
+                String balance = columns.get(2).getText().trim();
+
+                System.out.println("Account Number: " + accountNumber);
+                System.out.println("Account Type: " + accountType);
+                System.out.println("Balance: " + balance);
+
+                System.out.println("----------------------");
+            }
+        }
+		
+	}
+	//2023-06-01 - Salary Deposit = $2000
+	public void getAccountDetailsStatements() {
+	List<WebElement> detailStatment	=driver.findElements(By.xpath("//*[@id='Details_Statements']/li"));
+	
+	System.out.println("rows/line count ="+detailStatment.size());
+	int totalincome =0;
+	int totalexpences =0;//variable/reference = holder of single data
+	
+	for(int i=0;i<detailStatment.size();i++) {//start start
+		String eachlineText =detailStatment.get(i).getText();//1-> each line text
+		String onlyValue =eachlineText.split("=")[1];//2 -> only value
+		if(onlyValue.contains("-")) {// if - sign then expenses
+			System.out.println("Expences ="+onlyValue.replaceAll("\\W", ""));
+			totalexpences =totalexpences + Integer.parseInt(onlyValue.replaceAll("\\W", ""));
+		}else {
+			System.out.println("Income ="+onlyValue.replaceAll("\\W", ""));
+			totalincome =totalincome + Integer.parseInt(onlyValue.replaceAll("\\W", ""));
+		}
+		
+	}//end loop
+	
+	System.out.println("Total Income = "+totalincome);//Actual
+	System.out.println("Total Expences = "+totalexpences);//Actual
+	
+	//validation: Expected income =2000 & Expenses =330
+	SoftAssert sa = new SoftAssert();
+	sa.assertEquals(totalincome, 2000);//Actual,Expected ==> int,int
+	sa.assertEquals(totalexpences, 330);
+	sa.assertAll();
+	driver.quit();
+	}
+	
+	public void getAccountMonthlyStatements() {
+		List<WebElement> monthlyStatment	=driver.findElements(By.xpath("//*[@id='Monthly_Statements']/li"));
+		
+		System.out.println("Line Count = " + monthlyStatment.size());
+		
+		for(int i = 0; i< monthlyStatment.size(); i++) {
+			
+			String line = monthlyStatment.get(i).getText();//each line of monthly statement
+			
+			System.out.println(line);
+		}
+	
+	driver.quit();
+	}
+		
+
+}
