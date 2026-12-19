@@ -12,7 +12,8 @@ public class TestRun {
 		ac.getAccount();//login+ go inside AC
 		//ac.accountTable();//AC table
 		//ac.getAccountDetailsStatements();
-		ac.getAccountMonthlyStatements();
+		//ac.getAccountMonthlyStatements();
+		ac.getAccountYearlyStatements();
 	}
 
 }

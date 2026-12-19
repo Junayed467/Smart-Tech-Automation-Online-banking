@@ -107,6 +107,34 @@ public class Account extends Login {// extends = make relation -> inheritance
 		
 	driver.quit();
 	}
+	
+	public void getAccountYearlyStatements() {
+		List<WebElement> yearlyStatement	=driver.findElements(By.xpath("//*[@id='Yearly_Statements']/li"));
+		
+		System.out.println("Line Count = " + yearlyStatement.size());
+		
+		int totalBalance = 0;
+		
+		for(int i = 0;i < yearlyStatement.size(); i++ ) {
+			String line = yearlyStatement.get(i).getText();//each line of yearly statement
+			String balance = line.split("=")[1]; //each individual balance value only
+			
+			totalBalance = totalBalance + Integer.parseInt(balance.replaceAll("\\W", "")); //getting value without signs($)
+			
+			System.out.println(line);
+		}
+		
+		System.out.println("Total Balance from 2021-2023: " + totalBalance);
+		
+		//SoftAssert Validation: Expected total balance = 3500
+		SoftAssert validation = new SoftAssert();
+		validation.assertEquals(totalBalance, 3500);
+		validation.assertAll();
+		
+	driver.quit();	
+	}
+	
+	
 		
 
 }
