@@ -23,14 +23,11 @@ public class Account extends Login {// extends = make relation -> inheritance
 
 	public void accountTable() {
 		// Locate all table rows = table/tbody/tr/td
-        List<WebElement> rows = driver.findElements(
-                By.xpath("//table/tbody/tr"));
-
+        List<WebElement> rows = driver.findElements(By.xpath("//table/tbody/tr"));
+        SoftAssert sa = new SoftAssert();
         // Loop through rows, skip header
-        for (int i = 1; i < rows.size(); i++) {//each row
-
-            List<WebElement> columns = driver
-                    .findElements(By.xpath("//table/tbody/tr/td"));
+        for (int i = 0; i < rows.size(); i++) {//each row
+        	List<WebElement> columns = rows.get(i).findElements(By.xpath("./td"));
             //find column based on row
            // each row =rows.get(i);
             //column =rows.get(i).finfElements(By.xpath(.//td))
@@ -45,9 +42,12 @@ public class Account extends Login {// extends = make relation -> inheritance
                 System.out.println("Balance: " + balance);
 
                 System.out.println("----------------------");
+                sa.assertEquals(columns.size(), 3);
             }
         }
-		
+        sa.assertEquals(rows.size(), 2);
+        sa.assertAll();
+	driver.quit();	
 	}
 	//2023-06-01 - Salary Deposit = $2000
 	public void getAccountDetailsStatements() {
@@ -75,6 +75,7 @@ public class Account extends Login {// extends = make relation -> inheritance
 	
 	//validation: Expected income =2000 & Expenses =330
 	SoftAssert sa = new SoftAssert();
+	sa.assertEquals(detailStatment.size(), 4);
 	sa.assertEquals(totalincome, 2000);//Actual,Expected ==> int,int
 	sa.assertEquals(totalexpences, 330);
 	sa.assertAll();
@@ -102,6 +103,7 @@ public class Account extends Login {// extends = make relation -> inheritance
 		
 		//validation: Expected balance = 4500
 		SoftAssert validation = new SoftAssert();
+		validation.assertEquals(monthlyStatment.size(), 3);
 		validation.assertEquals(totalBalance, 4500);
 		validation.assertAll();
 		
@@ -128,6 +130,7 @@ public class Account extends Login {// extends = make relation -> inheritance
 		
 		//SoftAssert Validation: Expected total balance = 3500
 		SoftAssert validation = new SoftAssert();
+		validation.assertEquals(yearlyStatement.size(), 3);
 		validation.assertEquals(totalBalance, 3500);
 		validation.assertAll();
 		

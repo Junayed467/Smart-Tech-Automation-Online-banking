@@ -10,7 +10,7 @@ import io.cucumber.testng.CucumberOptions;
 //glue is the stepdef
 @CucumberOptions(
 plugin = { "json:target/cucumber.json" }, // for report
-features = { "/Users/junayed/eclipse-workspace/Automation-Online-Banking-Second/src/main/resources/LoginScenarioOutline.feature" }, //file path location of runner file. For mac, use location and for windows use path
+features = { "/Users/junayed/eclipse-workspace/Automation-Online-Banking-Second/src/main/resources/Account.feature" }, //file path location of runner file. For mac, use location and for windows use path
 glue = { "com.cucumber.stepdef" } ,
 //tags =  "@Smoke and Positive" , 
 //dryRun = false, // check feature file good or not [true only before step def] if you have step def then remove or put false for dryrun

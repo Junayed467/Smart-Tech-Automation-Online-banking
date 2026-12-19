@@ -54,7 +54,7 @@ Examples:
 Scenario Outline: As a user of SmartTech Online Banking, validate Monthly Statements
 
 Then Monthly statement display or not
-And Validate test data match with "<Month>", "<Year>", "<Value>"
+And Validate data match with "<Month>", "<Year>", "<Value>"
 And Close browser
 Examples:
 |Month	|Year	|Value	|
@@ -98,6 +98,3 @@ Examples:
 |1999	|5000	|
 |2081	|7000	|
 |2000	|300	|
-
-
-
